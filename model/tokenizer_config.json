@@ -1,0 +1,14 @@
+{
+  "bos_token": "<s>",
+  "do_phonemize": false,
+  "eos_token": "</s>",
+  "name_or_path": "./vocab/",
+  "pad_token": "[PAD]",
+  "phone_delimiter_token": "|",
+  "phonemizer_backend": "espeak",
+  "phonemizer_lang": "en-us",
+  "special_tokens_map_file": null,
+  "tokenizer_class": "Wav2Vec2PhonemeCTCTokenizer",
+  "unk_token": "[UNK]",
+  "word_delimiter_token": null
+}
