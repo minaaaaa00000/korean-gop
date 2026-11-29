@@ -5,3 +5,4 @@ app_backup*.py
 app_before*.py
 *.pyc
 model/onnx/*.onnx
+*:Zone.Identifier
