@@ -2,8 +2,16 @@ import os, json, tempfile, subprocess, shutil
 import numpy as np
 import soundfile as sf
 import onnxruntime as ort
+try:
+    import imageio_ffmpeg
+    FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+except ImportError:
+    FFMPEG = "ffmpeg"
 from flask import Flask, request, jsonify, render_template_string, send_file
-from g2pk import G2p
+try:
+    from g2pk import G2p  # Linux
+except ImportError:
+    from g2pkk import G2p  # Windows-compatible fallback
 from jamo import h2j, j2hcj
 
 app = Flask(__name__)
@@ -375,7 +383,7 @@ def analyze():
         uploaded.save(source)
 
         cmd = [
-            "ffmpeg", "-y", "-i", source,
+            FFMPEG, "-y", "-i", source,
             "-ac", "1", "-ar", "16000",
             "-f", "wav", wav
         ]
